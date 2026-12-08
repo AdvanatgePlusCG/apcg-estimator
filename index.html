@@ -94,18 +94,18 @@
    ===================================================================== */
 var TIERS = [500, 1000, 2500, 5000];
 var PRICES = {
-    /* Lap material = $2.88/SF, taken from APCG's spreadsheet (kept as instructed). */
-    "Hardie Lap (HardiePlank)": { unit: "SF", basis: "sheet",
-        low:  [12000, 19500, 43600, 84300],
-        high: [13500, 21900, 49100, 95000] },
-    /* RESEARCHED PLACEHOLDER: B&B material = $2.55/SF = HardiePanel 4x8 Cedarmill $57.98/32 SF ($1.81) + HardieTrim batten 2.5in x 12ft $11.48 @ 16in o.c. ($0.72). Home Depot prices seen 2026-12-08. */
+    /* MARKET PRICE: Lap material = $2.18/SF = HardiePlank HZ10 8.25in x 12ft primed cedarmill $15.28 / 7 SF exposure. Home Depot Roseville #0636, read 2026-12-08. (Replaces the $2.88/SF spreadsheet value; owner wants market prices only.) */
+    "Hardie Lap (HardiePlank)": { unit: "SF", basis: "confirmed",
+        low:  [11500, 18500, 41100, 79200],
+        high: [12900, 20800, 46300, 89400] },
+    /* PARTIAL MARKET PRICE: B&B material = $2.72/SF = HardiePanel 4x8 cedarmill $63.98/32 SF ($2.00, Home Depot Roseville #0636, read 2026-12-08) + HardieTrim batten 2.5in x 12ft $11.48 @ 16in o.c. ($0.72). BATTEN PENDING MARKET READ: the 2.5in batten was not read at Roseville, so $11.48 is the earlier Home Depot search-snippet price, kept until a market read is logged. */
     "Hardie Board & Batten (HardiePanel vertical + HardieTrim battens)": { unit: "SF", basis: "researched-placeholder",
-        low:  [12000, 19400, 43400, 83800],
-        high: [13400, 21900, 48900, 94500] },
-    /* RESEARCHED PLACEHOLDER: Shingle material = $6.25/SF = HardieShingle straight edge 15.25in x 48in $14.48 / 2.326 SF (43 pcs per square, 7in exposure). Home Depot price seen 2026-12-08. */
-    "Hardie Shingle (HardieShingle)": { unit: "SF", basis: "researched-placeholder",
-        low:  [14900, 25200, 57800, 112500],
-        high: [16600, 28200, 64800, 126300] }
+        low:  [12100, 19700, 44000, 85000],
+        high: [13500, 22100, 49600, 95900] },
+    /* MARKET PRICE: Shingle material = $7.00/SF = HardieShingle straight edge 15.25in x 48in $16.28 / 2.326 SF (43 pcs per square, 7in exposure). Home Depot Roseville #0636, read 2026-12-08. */
+    "Hardie Shingle (HardieShingle)": { unit: "SF", basis: "confirmed",
+        low:  [15400, 26300, 60500, 118000],
+        high: [17200, 29400, 67800, 132300] }
 };
 /* "Mix" = weighted blend of the three products above. Default weights are equal (1/3 each). */
 var MIX_NAME = "Mix (blend of Lap, Board & Batten, Shingle)";

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residential James Hardie Estimate | Advantage Plus Construction Group</title>
+<style>
+  /* ---- Easy recolor: change these values ---- */
+  :root{
+    --accent:#1f4e79;      /* buttons, highlights */
+    --accent-dark:#163a5a; /* button hover */
+    --text:#222831;
+    --muted:#6b7280;
+    --bg:#ffffff;
+    --card:#f5f7fa;
+    --border:#d9dee5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+  .apcg-est{max-width:580px;margin:0 auto;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:22px}
+  .brand{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+  .apcg-est h2{margin:0 0 4px;font-size:1.3rem}
+  .apcg-est .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+  label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+  select,input[type=number]{width:100%;padding:12px;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+  select:focus,input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .quick button{flex:1 1 70px;padding:10px 6px;font-size:.95rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);cursor:pointer}
+  .quick button.active,.quick button:hover{border-color:var(--accent);background:var(--accent);color:#fff}
+  .mix{display:none;margin-top:14px;padding:12px 14px;background:#fff;border:1px solid var(--border);border-radius:10px}
+  .mix.open{display:block}
+  .mix .row{display:grid;grid-template-columns:1fr 110px 64px;gap:10px;align-items:center;margin:8px 0}
+  .mix .row span.n{font-size:.92rem}
+  .mix input[type=range]{width:100%;accent-color:var(--accent)}
+  .mix input[type=number]{padding:8px;text-align:right}
+  .mix .sum{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .mix .sum.bad{color:#b00020;font-weight:600}
+  .mix .reset{margin-top:8px;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
+  .result{margin-top:20px;padding:18px;background:#fff;border:1px solid var(--border);border-radius:10px;text-align:center}
+  .result .lbl{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .result .price{font-size:1.9rem;font-weight:700;color:var(--accent);margin:6px 0}
+  .result .per{font-size:.9rem;color:var(--muted)}
+  .note{font-size:.82rem;color:#8a5a00;background:#fff7e6;border:1px solid #f3dca8;border-radius:8px;padding:8px 10px;margin-top:12px;display:none}
+  .cta{display:block;margin-top:16px;padding:14px;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:8px}
+  .cta:hover{background:var(--accent-dark)}
+  .disc{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.4}
+  @media (max-width:420px){ .mix .row{grid-template-columns:1fr 80px 60px} }
+</style>
+</head>
+<body>
+<div class="apcg-est" id="apcg-est">
+  <p class="brand">Advantage Plus Construction Group</p>
+  <h2>Residential James Hardie Siding Estimate</h2>
+  <p class="sub">Choose a James Hardie product and the wall area to see a ballpark price range.</p>
+
+  <label for="product">Product</label>
+  <select id="product"></select>
+
+  <div class="mix" id="mixBox">
+    <label style="margin-top:0">Mix percentages (must total 100%)</label>
+    <div id="mixRows"></div>
+    <div class="sum" id="mixSum"></div>
+    <button type="button" class="reset" id="mixReset">Reset to equal 1/3 each</button>
+  </div>
+
+  <label for="sf">Wall area (square feet)</label>
+  <input type="number" id="sf" min="100" max="25000" step="50" value="1000" inputmode="numeric">
+  <div class="quick" id="quick"></div>
+
+  <div class="result" aria-live="polite">
+    <div class="lbl">Estimated range</div>
+    <div class="price" id="range">&mdash;</div>
+    <div class="per" id="per"></div>
+  </div>
+  <div class="note" id="note"></div>
+
+  <a class="cta" id="cta" href="#">Request a free quote</a>
+  <p class="disc">Rough estimate only. Final pricing is provided after an on-site inspection. Actual cost varies with site access, existing conditions, materials and scope.</p>
+</div>
+
+<script>
+/* =====================================================================
+   PRICING DATA  -  EDIT HERE        (Residential / James Hardie only)
+   ---------------------------------------------------------------------
+   Each product has rough project totals (dollars) at 4 wall areas:
+     TIERS = [500, 1000, 2500, 5000]  square feet
+     low   = low end of range  (no contingencies)
+     high  = high end of range (full price incl. contingencies)
+   Areas in between are interpolated; areas outside are extrapolated from
+   the nearest two tiers.
+   Residential model: no lodging, forklift/storage, lift operator, PM
+   start-up block, fuel allowance or prevailing wage. Fixed costs scaled
+   down (dumpster $1,000, permit $500, freight $500, tools $250).
+   ===================================================================== */
+var TIERS = [500, 1000, 2500, 5000];
+var PRICES = {
+    /* Lap material = $2.88/SF, taken from APCG's spreadsheet (kept as instructed). */
+    "Hardie Lap (HardiePlank)": { unit: "SF", basis: "sheet",
+        low:  [12000, 19500, 43600, 84300],
+        high: [13500, 21900, 49100, 95000] },
+    /* RESEARCHED PLACEHOLDER: B&B material = $2.55/SF = HardiePanel 4x8 Cedarmill $57.98/32 SF ($1.81) + HardieTrim batten 2.5in x 12ft $11.48 @ 16in o.c. ($0.72). Home Depot prices seen 2026-12-08. */
+    "Hardie Board & Batten (HardiePanel vertical + HardieTrim battens)": { unit: "SF", basis: "researched-placeholder",
+        low:  [12000, 19400, 43400, 83800],
+        high: [13400, 21900, 48900, 94500] },
+    /* RESEARCHED PLACEHOLDER: Shingle material = $6.25/SF = HardieShingle straight edge 15.25in x 48in $14.48 / 2.326 SF (43 pcs per square, 7in exposure). Home Depot price seen 2026-12-08. */
+    "Hardie Shingle (HardieShingle)": { unit: "SF", basis: "researched-placeholder",
+        low:  [14900, 25200, 57800, 112500],
+        high: [16600, 28200, 64800, 126300] }
+};
+/* "Mix" = weighted blend of the three products above. Default weights are equal (1/3 each). */
+var MIX_NAME = "Mix (blend of Lap, Board & Batten, Shingle)";
+var SHOW_BASIS_WARNING = false;  // residential version: OFF. Set true to show a draft note for researched-placeholder rows.
+var QUOTE_URL = "https://advantageplusconstructiongroup.com/#contact"; // contact section on the homepage (/contact does not exist)
+/* ===================== END PRICING DATA ===================== */
+
+function interp(vals, x){
+  var n = TIERS.length, i;
+  if (x <= TIERS[0]) {
+    var s0 = (vals[1]-vals[0])/(TIERS[1]-TIERS[0]);
+    return Math.max(vals[0] + s0*(x-TIERS[0]), vals[0]*0.5);
+  }
+  if (x >= TIERS[n-1]) {
+    var s1 = (vals[n-1]-vals[n-2])/(TIERS[n-1]-TIERS[n-2]);
+    return vals[n-1] + s1*(x-TIERS[n-1]);
+  }
+  for (i=0;i<n-1;i++){
+    if (x >= TIERS[i] && x <= TIERS[i+1]) {
+      var t = (x-TIERS[i])/(TIERS[i+1]-TIERS[i]);
+      return vals[i] + t*(vals[i+1]-vals[i]);
+    }
+  }
+}
+function roundTo(v, step){ return Math.round(v/step)*step; }
+function baseProducts(){ return Object.keys(PRICES); }
+/* weights: array of 3 percentages (Lap, B&B, Shingle). If they don't add to 100, they are normalised. */
+function estimate(product, size, weights){
+  var lo, hi, names = baseProducts();
+  if (product === MIX_NAME) {
+    var w = weights || [1,1,1], sum = w[0]+w[1]+w[2];
+    if (!(sum > 0)) { w = [1,1,1]; sum = 3; }
+    lo = 0; hi = 0;
+    for (var i=0;i<3;i++){ lo += interp(PRICES[names[i]].low,size)*w[i]; hi += interp(PRICES[names[i]].high,size)*w[i]; }
+    lo /= sum; hi /= sum;
+  } else {
+    lo = interp(PRICES[product].low,size); hi = interp(PRICES[product].high,size);
+  }
+  return { low: roundTo(lo,100), high: roundTo(hi,100) };
+}
+if (typeof module !== "undefined") { module.exports = { PRICES:PRICES, TIERS:TIERS, MIX_NAME:MIX_NAME, interp:interp, estimate:estimate }; }
+
+if (typeof document !== "undefined") (function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var sel = $("product"), sf = $("sf"), names = baseProducts();
+  names.concat([MIX_NAME]).forEach(function(k){
+    var o = document.createElement("option"); o.value = k; o.textContent = k; sel.appendChild(o);
+  });
+  TIERS.forEach(function(t){
+    var b = document.createElement("button"); b.type="button"; b.textContent = t.toLocaleString(); b.setAttribute("data-v", t);
+    b.onclick = function(){ sf.value = t; update(); };
+    $("quick").appendChild(b);
+  });
+  // mix rows
+  var shortNames = ["Lap","Board & Batten","Shingle"];
+  names.forEach(function(k,i){
+    var row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<span class="n">'+shortNames[i]+'</span>'+
+      '<input type="range" min="0" max="100" step="5" value="33.33" aria-label="'+shortNames[i]+' percent slider" data-i="'+i+'">'+
+      '<input type="number" min="0" max="100" step="1" value="33" aria-label="'+shortNames[i]+' percent" data-i="'+i+'">';
+    $("mixRows").appendChild(row);
+  });
+  var weights = [100/3,100/3,100/3];
+  function syncMixUI(){
+    Array.prototype.forEach.call($("mixRows").querySelectorAll("input"), function(inp){
+      var i = +inp.getAttribute("data-i");
+      inp.value = inp.type === "range" ? weights[i] : +(weights[i].toFixed(1));
+    });
+  }
+  $("mixRows").addEventListener("input", function(e){
+    var inp = e.target; if (inp.tagName !== "INPUT") return;
+    var i = +inp.getAttribute("data-i"), v = parseFloat(inp.value);
+    if (isNaN(v)) v = 0; v = Math.max(0, Math.min(100, v));
+    weights[i] = v;
+    // keep the pair of inputs (slider + number) in sync
+    Array.prototype.forEach.call($("mixRows").querySelectorAll('input[data-i="'+i+'"]'), function(o){ if (o !== inp) o.value = v; });
+    update();
+  });
+  $("mixReset").onclick = function(){ weights = [100/3,100/3,100/3]; syncMixUI(); update(); };
+  $("cta").href = QUOTE_URL;
+  var fmt = function(n){ return "$" + Math.round(n).toLocaleString("en-US"); };
+  function update(){
+    var isMix = sel.value === MIX_NAME;
+    $("mixBox").classList.toggle("open", isMix);
+    var wsum = weights[0]+weights[1]+weights[2];
+    var ms = $("mixSum");
+    ms.textContent = "Total: " + Math.round(wsum) + "%" + (Math.abs(wsum-100) > 0.5 ? " (will be scaled to 100%)" : "");
+    ms.classList.toggle("bad", Math.abs(wsum-100) > 0.5);
+    var size = parseFloat(sf.value);
+    Array.prototype.forEach.call($("quick").children, function(b){
+      b.classList.toggle("active", parseFloat(b.getAttribute("data-v")) === size);
+    });
+    var note = $("note"); note.style.display = "none";
+    if (SHOW_BASIS_WARNING) {
+      var flagged = isMix ? names.some(function(n){return PRICES[n].basis !== "sheet" && PRICES[n].basis !== "confirmed";})
+                          : (PRICES[sel.value].basis !== "sheet" && PRICES[sel.value].basis !== "confirmed");
+      if (flagged) { note.style.display = "block"; note.textContent = "Draft pricing: material cost for one or more products is a researched placeholder."; }
+    }
+    if (!(size >= 100)) { $("range").textContent = "Enter at least 100 SF"; $("per").textContent = ""; resize(); return; }
+    var e = estimate(sel.value, size, weights);
+    $("range").textContent = fmt(e.low) + " – " + fmt(e.high);
+    $("per").textContent = "about " + fmt(e.low/size) + " – " + fmt(e.high/size) + " per SF";
+    resize();
+  }
+  function resize(){ try { parent.postMessage({ apcgEstimatorHeight: document.documentElement.scrollHeight }, "*"); } catch(e){} }
+  sel.onchange = update; sf.oninput = update; window.addEventListener("load", resize);
+  syncMixUI(); update();
+})();
+</script>
+</body>
+</html>

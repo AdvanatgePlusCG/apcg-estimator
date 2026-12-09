@@ -17,6 +17,7 @@
     --card:#0f1f34;         /* site card navy */
     --royal:#1b2f46;        /* secondary navy, inputs and buttons */
     --text:#f5f5f5;         /* white / off-white text */
+    --blue:#3167a0;         /* brand royal blue = site --chart-1 (HSL 211 53% 41%); 5.9:1 on white, 3.1:1 on navy, so text in it sits on a light chip */
     --silver:#8aa2bc;       /* brushed silver / muted text */
     --border:#1f3651;       /* site border navy */
     --font-head:"Bebas Neue","Arial Narrow",Impact,sans-serif;
@@ -24,14 +25,14 @@
   }
   *{box-sizing:border-box}
   body{margin:0;padding:12px;font-family:var(--font-body);color:var(--text);background:var(--navy)}
-  .apcg-est{max-width:580px;margin:0 auto;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:12px;background:var(--card);padding:16px 22px 18px}
+  .apcg-est{max-width:580px;margin:0 auto;border:1px solid var(--border);border-top:3px solid var(--accent);border-bottom:3px solid var(--blue);border-radius:12px;background:var(--card);padding:16px 22px 18px}
   .hdr{display:flex;align-items:center;justify-content:center;gap:14px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
   .hdr img{display:block;height:68px;width:auto;flex:none}
   .apcg-est h2{margin:0 0 4px;font-family:var(--font-head);font-weight:400;font-size:1.85rem;letter-spacing:.03em;line-height:1.1;color:#fff}
   .apcg-est .sub{margin:0 0 12px;color:var(--silver);font-size:.92rem}
   label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px;color:var(--text)}
   select,input[type=number]{width:100%;padding:12px;font-family:inherit;font-size:1rem;border:1px solid var(--border);border-radius:8px;background:var(--navy);color:#fff}
-  select:focus,input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  select:focus,input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 5px rgba(49,103,160,.4)}
   .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .quick button{flex:1 1 70px;padding:10px 6px;font-family:inherit;font-size:.95rem;border:1px solid var(--border);border-radius:8px;background:var(--royal);color:var(--text);cursor:pointer}
   .quick button.active,.quick button:hover{border-color:var(--gold);background:var(--accent);color:var(--navy);font-weight:600}
@@ -53,8 +54,10 @@
   .disc{margin:12px 0 0;font-size:.78rem;color:var(--silver);line-height:1.4}
   .foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);text-align:center;font-size:.8rem;line-height:1.5;color:var(--silver)}
   .foot .slogan{font-family:var(--font-head);font-size:1.05rem;letter-spacing:.06em;color:var(--gold-light)}
-  .foot a{color:var(--text);text-decoration:none}
-  .foot a:hover{text-decoration:underline}
+  .foot a{color:var(--text);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+  .foot a:hover{text-decoration-color:var(--gold-light)}
+  .foot a.dom{display:inline-block;margin:4px 0 2px;padding:3px 12px;border-radius:999px;background:#f5f5f5;color:var(--blue);font-weight:700;letter-spacing:.02em;text-decoration:none}
+  .foot a.dom:hover{background:#fff;text-decoration:underline;text-decoration-color:var(--blue)}
   .foot .lic{font-size:.72rem}
   @media (max-width:420px){ .mix .row{grid-template-columns:1fr 110px} .hdr img{height:56px} .apcg-est{padding:14px 16px 16px} }
 </style>
@@ -94,6 +97,7 @@
   <div class="foot">
     <div class="slogan">Protecting Homes. Transforming Exteriors.</div>
     <div><a href="tel:+19162599913">(916) 259-9913</a> &middot; <a href="mailto:projects@advantageplusconstructiongroup.com">projects@advantageplusconstructiongroup.com</a></div>
+    <div><a class="dom" href="https://advantageplusconstructiongroup.com" target="_blank" rel="noopener">advantageplusconstructiongroup.com</a></div>
     <div class="lic">HIS License #139513 SP</div>
   </div>
 </div>
@@ -116,16 +120,16 @@ var TIERS = [500, 1000, 2500, 5000];
 var PRICES = {
     /* MARKET PRICE: Lap material = $2.18/SF = HardiePlank HZ10 8.25in x 12ft primed cedarmill $15.28 / 7 SF exposure. Home Depot Roseville #0636, read 2026-12-08. (Replaces the $2.88/SF spreadsheet value; owner wants market prices only.) */
     "Hardie Lap (HardiePlank)": { unit: "SF", basis: "confirmed",
-        low:  [11500, 18500, 41100, 79200],
-        high: [12900, 20800, 46300, 89400] },
+        low:  [13800, 20800, 41800, 76900],
+        high: [15400, 23400, 47200, 86800] },
     /* MARKET PRICE: B&B material = $2.87/SF = HardiePanel 4x8 cedarmill $63.98/32 SF ($2.00, Home Depot Roseville #0636, read 2026-12-09) + HardieTrim 0.75in x 2.5in x 12ft primed rustic grain batten $13.92 / 12 LF = $1.16/LF x 0.75 LF/SF @ 16in o.c. ($0.87, Home Depot Roseville #0636, read 2026-12-09). The primed smooth 2.5in batten is Special Order with no online price, so the priced rustic grain batten is used. Replaces the $2.72/SF that used the earlier $11.48 search-snippet batten. */
     "Hardie Board & Batten (HardiePanel vertical + HardieTrim battens)": { unit: "SF", basis: "confirmed",
-        low:  [12200, 19900, 44500, 86100],
-        high: [13700, 22400, 50200, 97100] },
+        low:  [14500, 22200, 45300, 83800],
+        high: [16200, 24900, 51000, 94500] },
     /* MARKET PRICE: Shingle material = $7.00/SF = HardieShingle straight edge 15.25in x 48in $16.28 / 2.326 SF (43 pcs per square, 7in exposure). Home Depot Roseville #0636, read 2026-12-08. */
     "Hardie Shingle (HardieShingle)": { unit: "SF", basis: "confirmed",
-        low:  [15400, 26300, 60500, 118000],
-        high: [17200, 29400, 67800, 132300] }
+        low:  [17700, 28600, 61300, 115700],
+        high: [19700, 32000, 68600, 129700] }
 };
 /* "Mix" = one job with some of each product above, entered as square feet of each (see MIX_MODEL below). */
 var MIX_NAME = "Mix (blend of Lap, Board & Batten, Shingle)";
@@ -133,12 +137,12 @@ var SHOW_BASIS_WARNING = false;  // residential version: OFF. Set true to show a
 var QUOTE_URL = "https://advantageplusconstructiongroup.com/#contact"; // contact section on the homepage (/contact does not exist)
 /* ===================== END PRICING DATA ===================== */
 /* ===== MIX MODEL START (generated by build_res.py from res.py - do not edit by hand) =====
-   Exact Mix model as all-in selling-price coefficients: total = fixed + sum(perSF[p] x SF[p]) + perDay x crew-days,
-   crew-days = ceil(sum(SF[p] / sfPerDay[p])). Regenerated whenever build_res.py runs; test.js checks it against PRICES. */
+   Exact Mix model as all-in selling-price coefficients: total = fixed + sum(perSF[p] x SF[p]) + perWeek x weeks,
+   crew-days = sum(SF[p] / sfPerDay[p]); weeks = 0.5 if crew-days < 5 else ceil(crew-days / 2.5) x 0.5. Regenerated whenever build_res.py runs; test.js checks it against PRICES. */
 var MIX_MODEL = {
  "low": {
   "fixed": 2972.045454545455,
-  "perDay": 1543.3501818181812,
+  "perWeek": 7716.750909090907,
   "perSF": [
    14.005599090909072,
    15.387930454545312,
@@ -147,7 +151,7 @@ var MIX_MODEL = {
  },
  "high": {
   "fixed": 3269.25,
-  "perDay": 1697.685199999999,
+  "perWeek": 8488.426,
   "perSF": [
    15.861872636364296,
    17.40142520454583,
@@ -183,13 +187,18 @@ function roundTo(v, step){ return Math.round(v/step)*step; }
 function baseProducts(){ return Object.keys(PRICES); }
 /* Exact Mix price for one job: sfs = [Lap SF, B&B SF, Shingle SF]; which = "low" or "high".
    Each product's own labor and material use its own SF, shared and fixed costs are counted once,
-   crew-days are summed over the products and rounded up once (see MIX_MODEL above). */
+   crew-days are summed over the products, then billed in weeks by the week rule (see MIX_MODEL above). */
+/* WEEK RULE: overhead hours (PM, foreman, cleanup, safety) are billed by the week from the crew-days (not rounded).
+   crew-days < 5 -> 0.5 week;  crew-days >= 5 -> ceil(crew-days / 2.5) x 0.5  (3 -> 0.5, 5 -> 1, 6 -> 1.5, 7.5 -> 1.5, 8 -> 2, 11 -> 2.5) */
+function billedWeeks(crewDays){
+  if (crewDays < 5 - 1e-9) return 0.5;
+  return Math.ceil(crewDays/2.5 - 1e-9) * 0.5;
+}
 function mixExact(sfs, which){
   var m = MIX_MODEL[which], days = 0, t = m.fixed, i;
   for (i=0;i<3;i++) days += sfs[i]/MIX_MODEL.sfPerDay[i];
-  days = Math.ceil(days - 1e-9);
   for (i=0;i<3;i++) t += m.perSF[i]*sfs[i];
-  return t + m.perDay*days;
+  return t + m.perWeek*billedWeeks(days);
 }
 /* Single product: interpolates the PRICES tiers (unchanged).
    Mix: mixSfs = the SF of each product; without it the size is split into equal thirds. */
@@ -203,7 +212,7 @@ function estimate(product, size, mixSfs){
   }
   return { low: roundTo(lo,100), high: roundTo(hi,100) };
 }
-if (typeof module !== "undefined") { module.exports = { PRICES:PRICES, TIERS:TIERS, MIX_NAME:MIX_NAME, MIX_MODEL:MIX_MODEL, interp:interp, estimate:estimate, mixExact:mixExact }; }
+if (typeof module !== "undefined") { module.exports = { PRICES:PRICES, TIERS:TIERS, MIX_NAME:MIX_NAME, MIX_MODEL:MIX_MODEL, interp:interp, estimate:estimate, mixExact:mixExact, billedWeeks:billedWeeks }; }
 
 if (typeof document !== "undefined") (function(){
   var $ = function(id){ return document.getElementById(id); };

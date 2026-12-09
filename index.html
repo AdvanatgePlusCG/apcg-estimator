@@ -118,10 +118,10 @@ var PRICES = {
     "Hardie Lap (HardiePlank)": { unit: "SF", basis: "confirmed",
         low:  [11500, 18500, 41100, 79200],
         high: [12900, 20800, 46300, 89400] },
-    /* PARTIAL MARKET PRICE: B&B material = $2.72/SF = HardiePanel 4x8 cedarmill $63.98/32 SF ($2.00, Home Depot Roseville #0636, read 2026-12-08) + HardieTrim batten 2.5in x 12ft $11.48 @ 16in o.c. ($0.72). BATTEN PENDING MARKET READ: the 2.5in batten was not read at Roseville, so $11.48 is the earlier Home Depot search-snippet price, kept until a market read is logged. */
-    "Hardie Board & Batten (HardiePanel vertical + HardieTrim battens)": { unit: "SF", basis: "researched-placeholder",
-        low:  [12100, 19700, 44000, 85000],
-        high: [13500, 22100, 49600, 95900] },
+    /* MARKET PRICE: B&B material = $2.87/SF = HardiePanel 4x8 cedarmill $63.98/32 SF ($2.00, Home Depot Roseville #0636, read 2026-12-09) + HardieTrim 0.75in x 2.5in x 12ft primed rustic grain batten $13.92 / 12 LF = $1.16/LF x 0.75 LF/SF @ 16in o.c. ($0.87, Home Depot Roseville #0636, read 2026-12-09). The primed smooth 2.5in batten is Special Order with no online price, so the priced rustic grain batten is used. Replaces the $2.72/SF that used the earlier $11.48 search-snippet batten. */
+    "Hardie Board & Batten (HardiePanel vertical + HardieTrim battens)": { unit: "SF", basis: "confirmed",
+        low:  [12200, 19900, 44500, 86100],
+        high: [13700, 22400, 50200, 97100] },
     /* MARKET PRICE: Shingle material = $7.00/SF = HardieShingle straight edge 15.25in x 48in $16.28 / 2.326 SF (43 pcs per square, 7in exposure). Home Depot Roseville #0636, read 2026-12-08. */
     "Hardie Shingle (HardieShingle)": { unit: "SF", basis: "confirmed",
         low:  [15400, 26300, 60500, 118000],
@@ -141,7 +141,7 @@ var MIX_MODEL = {
   "perDay": 1543.3501818181812,
   "perSF": [
    14.005599090909072,
-   15.169980454545112,
+   15.387930454545312,
    21.768581818181246
   ]
  },
@@ -150,7 +150,7 @@ var MIX_MODEL = {
   "perDay": 1697.685199999999,
   "perSF": [
    15.861872636364296,
-   17.161680204545974,
+   17.40142520454583,
    24.439129772727938
   ]
  },
